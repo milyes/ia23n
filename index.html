@@ -2,128 +2,32 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Z-PUCE Native Zero-Trust</title>
+  <title>IA22_LOGIC - NetSecurePro IA</title>
   <style>
-    body {
-      background-color: #0b0f17;
-      color: #c9d1d9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 15px;
-    }
-    .card {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    }
-    h2 {
-      color: #58a6ff;
-      font-size: 1rem;
-      margin-top: 0;
-      margin-bottom: 15px;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 10px;
-      background-color: #0d1117;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      color: #f0f6fc;
-      box-sizing: border-box;
-      margin-bottom: 12px;
-    }
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: #238636;
-      border: none;
-      border-radius: 6px;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #2ea043;
-    }
-    .output-box {
-      margin-top: 15px;
-      background-color: #040d21;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      color: #7ee787;
-      min-height: 60px;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
+    body { background:#0a0a0a; color:#00aaff; font-family:monospace; text-align:center; padding:50px; }
+    h1 { font-size:3em; color:#00aaff; }
+    .badge { background:#00aaff; color:#000; padding:10px 20px; margin:10px; display:inline-block; border-radius:5px; font-weight:bold; }
+    a { color:#00aaff; text-decoration:none; border:1px solid #00aaff; padding:8px 15px; border-radius:5px; margin:5px; display:inline-block; }
+    a:hover { background:#00aaff; color:#000; }
   </style>
 </head>
 <body>
-
-  <div class="card">
-    <h2>[Z-PUCE] Interprète de Règles IA (Zero-Trust)</h2>
-    <input type="text" id="commandInput" placeholder="Ex: audit, status, ollama, banque, logs">
-    <button onclick="sendCommand()">Exécuter</button>
-    
-    <div class="output-box" id="output">En attente de commande...</div>
+  <h1>IA22_LOGIC</h1>
+  <h2>Architecture Souveraine Audit-Driven</h2>
+  <p>L’IA devine. En cyber, on contrôle.</p>
+  <div>
+    <span class="badge">Z-CORE</span>
+    <span class="badge">SIGN_LOGIC</span>
+    <span class="badge">SentinelIA Souverain</span>
   </div>
-
-  <script>
-    const SECRET_KEY = "NETSECUREPRO_OMNIA_SEALED_KEY_2026_ZPUCE";
-
-    async function computeHMAC(message, secret) {
-      const enc = new TextEncoder();
-      const key = await crypto.subtle.importKey(
-        "raw", enc.encode(secret),
-        { name: "HMAC", hash: "SHA-256" },
-        false, ["sign"]
-      );
-      const signature = await crypto.subtle.sign("HMAC", key, enc.encode(message));
-      return Array.from(new Uint8Array(signature))
-        .map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    async function sendCommand() {
-      const input = document.getElementById("commandInput").value.trim();
-      const output = document.getElementById("output");
-      if (!input) return;
-
-      output.innerText = "Signature HMAC & Traitement en cours...";
-
-      const payload = JSON.stringify({ condition: input });
-      const hmacSignature = await computeHMAC(payload, SECRET_KEY);
-
-      try {
-        const response = await fetch('/exec', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Signature-HMAC': hmacSignature
-          },
-          body: payload
-        });
-
-        const data = await response.json();
-        if (response.ok) {
-          output.innerText = data.output || "Commande exécutée avec succès (RAM Purged).";
-        } else {
-          output.innerText = "Erreur: " + (data.error || "Avertissement de sécurité.");
-        }
-      } catch (err) {
-        output.innerText = "Erreur de connexion au micro-serveur local.";
-      }
-    }
-  </script>
+  <p><b>Z-CORE</b> = Vitesse x10 + 0 faille<br>
+  <b>SIGN_LOGIC</b> = Traçabilité ED25519<br>
+  <b>SentinelIA</b> = SOC 100% Souverain, 0 CLOUD Act</p>
+  <h3>Mes Liens</h3>
+  <a href="https://github.com/milyes">GitHub</a>
+  <a href="https://linkedin.com/in/milyes">LinkedIn</a>
+  <a href="https://x.com/MZoubirou">X</a>
+  <a href="https://netsecurepro.ca">NetSecurePro</a>
+  <p><br>DM "LOGIC" pour le whitepaper technique</p>
 </body>
 </html>
