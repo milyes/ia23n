@@ -1,10 +1,6 @@
-AIMEDIXAL_Executive_Summary*.pdf
-docs/strategie/*.pdf
-nsp-zcore-v11/
-nersecurepro/
-02_AGENTS_IA/
-downloads/
-android-rclone-zcore/
-attack.py
-zcore.log
 *.log
+zcore_production.log
+zcore_nans.log
+payload_nans_production.pdf
+payload_2028.pdf
+*.bin
