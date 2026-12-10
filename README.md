@@ -24,3 +24,4 @@ JSON en local. Testé sur Android/Termux.
 
 ## BETA
 Je cherche 3 testeurs data/ML. Retours bienvenus via issues ou message.
+# ia23n-beta
